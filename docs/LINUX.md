@@ -20,7 +20,7 @@ CachyOS recommends `proton-cachyos-slr` over its native flavor. If needed, insta
 Extract the Linux release ZIP, for example into:
 
 ```text
-/home/YOU/FH6-Polaris-Linux-v0.1.0/
+/home/YOU/FH6-Polaris-Linux-v0.1.1/
 ```
 
 ## 2. If the game folder came from Windows
@@ -28,7 +28,7 @@ Extract the Linux release ZIP, for example into:
 Close the game. If our Windows `d3d12.dll` or `dxgi.dll` proxies are present beside the EXE, back them up:
 
 ```bash
-bash "/home/YOU/FH6-Polaris-Linux-v0.1.0/linux/prepare-game.sh" "/path/to/Forza Horizon 6"
+bash "/home/YOU/FH6-Polaris-Linux-v0.1.1/linux/prepare-game.sh" "/path/to/Forza Horizon 6"
 ```
 
 This moves only files matching the known patch SHA-256 values into `.fh6-windows-patch-backups` inside the specified game folder. It refuses unknown DLLs **before moving anything**. It does not delete the game's `D3D12` subfolder, runtime DLLs, save data or Proton prefix.
@@ -52,21 +52,17 @@ This uses VKD3D-Proton's upstream override instead of loading the Windows proxy.
 For the included launcher, replace the username/path and keep the quotes:
 
 ```bash
-bash "/home/YOU/FH6-Polaris-Linux-v0.1.0/linux/fh6-rx580.sh" %command%
+bash "/home/YOU/FH6-Polaris-Linux-v0.1.1/linux/fh6-rx580.sh" %command%
 ```
 
-Explicit `bash` invocation means no chmod is required. For a diagnostic run:
+No chmod is required. On multi-GPU systems you can put `FH6_RX580_DEVICE="RX 580"` before `bash`.
 
-```bash
-FH6_RX580_LOG=1 bash "/home/YOU/FH6-Polaris-Linux-v0.1.0/linux/fh6-rx580.sh" %command%
-```
-
-Local logs normally go to `~/.local/state/fh6-rx580/logs` (or `$XDG_STATE_HOME/fh6-rx580/logs`). Proton logs are named by the app ID; VKD3D logs are timestamped. Nothing uploads them. Turn logging off after reproducing a problem and review files for personal paths before sharing.
+**Upgrading from 0.1.0:** Point Steam at the new script and remove `FH6_RX580_LOG=1`. The old diagnostic mode could fill a disk during gameplay. The updated wrapper ignores that switch and clears Proton and VKD3D file logging variables for its child process. The direct feature-level option above bypasses this protection. Existing files in `~/.local/state/fh6-rx580/logs` (or under `$XDG_STATE_HOME`) are untouched. Check their sizes with the game closed.
 
 Collect system information:
 
 ```bash
-bash "/home/YOU/FH6-Polaris-Linux-v0.1.0/linux/collect-info.sh"
+bash "/home/YOU/FH6-Polaris-Linux-v0.1.1/linux/collect-info.sh"
 ```
 
 For a GPU reset, separately inspect recent kernel messages:
@@ -80,7 +76,7 @@ journalctl -b -k --no-pager | grep -Ei 'amdgpu.*(timeout|reset|fault)|ring.*time
 The helper does not disable cards or change screens. If the wrong adapter is selected, get its actual name from `vulkaninfo --summary`, then use a matching substring:
 
 ```bash
-FH6_RX580_DEVICE="RX 580" bash "/home/YOU/FH6-Polaris-Linux-v0.1.0/linux/fh6-rx580.sh" %command%
+FH6_RX580_DEVICE="RX 580" bash "/home/YOU/FH6-Polaris-Linux-v0.1.1/linux/fh6-rx580.sh" %command%
 ```
 
 A wrong filter can expose no usable GPU; remove it if device creation fails. Do not assume `DRI_PRIME=1` identifies the RX580 on a different PC.
@@ -91,7 +87,7 @@ Use an already configured Proton/VKD3D runner. In the game's environment variabl
 
 ## Validation and removal
 
-Begin with ray tracing off, a conservative preset, and no Discord streaming. Test at least 45–60 minutes, then compare streaming. If it still reports FH201/FH205, collect the exact error and Proton log before adding more overrides.
+Begin with ray tracing off, a conservative preset, and no Discord streaming. Test at least 45–60 minutes, then compare streaming. If it still reports FH201/FH205, collect the exact error and system information before adding more overrides.
 
 To remove the profile, clear the launch option/environment override. Restore the backed-up Windows DLLs only if returning to the Windows setup. No Linux driver, boot setting, kernel option, or save file is changed.
 

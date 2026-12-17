@@ -14,9 +14,9 @@
 
 Windows helpers are newly written for public distribution. They are parsed for PowerShell syntax; the generic hardware-selection, download and driver-install workflow has **not** been end-to-end tested on another computer. The earlier successful local installation used a separate session-specific helper, not this release script.
 
-Linux scripts are checked for Bash syntax, safe command-argument forwarding, exit status, optional local logging and refusal to move unknown DLLs. A local check also verified that backing up the known Windows DLL preserves its bytes. Repeat local checks with `bash tools/check-linux.sh` and `./tools/Check-Scripts.ps1` in PowerShell. These checks do not run FH6 or install a driver.
+Linux scripts are checked for Bash syntax, safe command-argument forwarding, exit status, suppression of legacy logging options and refusal to move unknown DLLs. A local check also verified that backing up the known Windows DLL preserves its bytes. Repeat local checks with `bash tools/check-linux.sh` and `./tools/Check-Scripts.ps1` in PowerShell. These checks do not run FH6 or install a driver.
 
-No Linux FH6 startup or gameplay has been tested. No Linux GPU-performance claim is made.
+On one CachyOS RX 580 system with Proton-CachyOS 11.0-20261015, the previous launcher with logging disabled reached free roam. The built-in benchmark reported 30 FPS at 1080p Low. This was a short test. In-process RADV selection, long-term stability and gameplay with the updated wrapper remain unverified.
 
 ## Reporting a result
 

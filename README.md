@@ -7,16 +7,18 @@ Experimental compatibility helpers for **Forza Horizon 6 on Radeon RX 580 / RX 5
 | Platform | Approach | Observed / tested status |
 | --- | --- | --- |
 | Windows 11 + RX 590 | Original upstream Polaris D3D12 proxy + locally modified AMD Agility 23.10.01.14 INF | Reached gameplay around 50–60 FPS on Medium at 1080p on one PC; later GPU timeout and intermittent splash-screen exits. **Not stable.** |
-| CachyOS / Linux + RX 580 | Proton / VKD3D-Proton feature-level launch profile | Shell behavior checked locally. **No Linux startup, performance, or gameplay validation yet.** |
+| CachyOS / Linux + RX 580 | Proton / VKD3D-Proton feature-level launch profile | Reached free roam on one RX 580 with the previous launcher and logging off. Long-term stability unknown. |
 
 The Discord stream used during the Windows session was 1440p/60; that was the stream setting, not the measured game render resolution. Streaming's contribution to the timeout is unconfirmed.
 
 ## Downloads and installation
 
+**Linux upgrade:** Replace the old launcher and update its Steam path. Remove `FH6_RX580_LOG=1` to avoid oversized logs on older copies.
+
 Open [Releases](https://github.com/emiliaplays/fh6-polaris-compatibility/releases) and choose:
 
-- **FH6-Polaris-Windows-v0.1.0.zip** — requirements downloader/verifier, hardware-specific preparation, installer, restoration helper, and Windows guide.
-- **FH6-Polaris-Linux-v0.1.0.zip** — Bash launcher, optional diagnostics, known-Windows-DLL backup helper, and Linux guide.
+- **FH6-Polaris-Windows-v0.1.1.zip** — requirements downloader/verifier, hardware-specific preparation, installer, restoration helper, and Windows guide.
+- **FH6-Polaris-Linux-v0.1.1.zip** — Bash launcher, system information helper, known-Windows-DLL backup helper, and Linux guide.
 
 Read the matching guide **before running a helper**:
 

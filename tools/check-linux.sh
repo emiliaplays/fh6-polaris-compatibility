@@ -17,5 +17,17 @@ bash "$root/linux/prepare-game.sh" "$temp/game folder" >/dev/null 2>&1
 status=$?
 set -e
 [[ $status == 2 && -f "$temp/game folder/d3d12.dll" && ! -d "$temp/game folder/.fh6-windows-patch-backups" ]]
-FH6_RX580_LOG=1 XDG_STATE_HOME="$temp/state folder" bash "$wrapper" bash -c '[[ -d "$PROTON_LOG_DIR" && $PROTON_LOG == 1 ]]' 2>/dev/null
+for mode in unset 0 1; do
+    (
+        unset FH6_RX580_LOG
+        if [[ $mode != unset ]]; then export FH6_RX580_LOG="$mode"; fi
+        export XDG_STATE_HOME="$temp/state folder" FH6_RX580_DEVICE="RX 580"
+        export PROTON_LOG=1 PROTON_LOG_DIR="$temp" VKD3D_DEBUG=info VKD3D_LOG_FILE="$temp/test.log"
+        bash "$wrapper" bash -c '
+            [[ ! -v FH6_RX580_LOG && ! -v PROTON_LOG && ! -v PROTON_LOG_DIR &&
+               ! -v VKD3D_DEBUG && ! -v VKD3D_LOG_FILE && $VKD3D_FILTER_DEVICE_NAME == "RX 580" ]]
+        '
+        [[ ! -e "$XDG_STATE_HOME" ]]
+    )
+done
 printf 'Linux wrapper checks passed; no game or GPU test was performed.\n'

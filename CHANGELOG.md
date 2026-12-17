@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.1.1 — experimental prerelease
+
+- Retire unbounded Linux launcher logging, including legacy Steam options. Existing files remain untouched.
+- Add regression tests and document the RX 580 free-roam test. Windows helpers are unchanged.
+
 ## v0.1.0 — experimental prerelease
 
 - Document Windows Polaris driver preparation, installation, display checks and rollback.

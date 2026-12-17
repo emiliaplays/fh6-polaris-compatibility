@@ -1,6 +1,6 @@
 #requires -Version 5.1
 [CmdletBinding()]
-param([string]$Version='0.1.0')
+param([string]$Version='0.1.1')
 $ErrorActionPreference='Stop'
 if($Version -notmatch '^\d+\.\d+\.\d+$'){throw 'Expected a semantic version such as 0.1.0.'}
 $root=Split-Path -Parent $PSScriptRoot
